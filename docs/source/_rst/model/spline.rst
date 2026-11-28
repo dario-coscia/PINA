@@ -1,7 +1,11 @@
+.. docmeta::
+   :last_reviewed: 2026-06-24
+
+
 Spline
 ========
 .. currentmodule:: pina.model.spline
 
-.. autoclass:: Spline
+.. autoclass:: pina._src.model.spline.Spline
     :members:
     :show-inheritance:

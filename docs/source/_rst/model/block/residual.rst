@@ -1,7 +1,11 @@
+.. docmeta::
+   :last_reviewed: 2026-06-24
+
+
 Residual Block
 ===================
 .. currentmodule:: pina.model.block.residual
 
-.. autoclass:: ResidualBlock
+.. autoclass:: pina._src.model.block.residual.ResidualBlock
     :members:
     :show-inheritance:

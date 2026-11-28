@@ -9,7 +9,7 @@
 #
 # First of all, some useful imports.
 
-# In[ ]:
+# In[1]:
 
 
 ## routine needed to run the notebook on Google Colab
@@ -50,7 +50,7 @@ warnings.filterwarnings("ignore")
 #
 # We will directly import the problem from `pina.problem.zoo`, which contains a vast list of PINN problems and more.
 
-# In[4]:
+# In[2]:
 
 
 from pina.problem.zoo import Poisson2DSquareProblem as Poisson
@@ -66,11 +66,7 @@ print(
 
 # let's discretise the domain
 problem.discretise_domain(30, "grid", domains=["D"])
-problem.discretise_domain(
-    100,
-    "grid",
-    domains=["g1", "g2", "g3", "g4"],
-)
+problem.discretise_domain(100, "grid", domains=["boundary"])
 
 
 # ## Solving the problem with standard PINNs
@@ -79,7 +75,7 @@ problem.discretise_domain(
 #
 # In this tutorial, the neural network is composed by two hidden layers of 10 neurons each, and it is trained for 1000 epochs with a learning rate of 0.006 and $l_2$ weight regularization set to $10^{-8}$. These parameters can be modified as desired. We set the `train_size` to 0.8 and `test_size` to 0.2, this mean that the discretised points will be divided in a 80%-20% fashion, where 80% will be used for training and the remaining 20% for testing.
 
-# In[5]:
+# In[ ]:
 
 
 # make model + solver + trainer
@@ -114,7 +110,7 @@ trainer_base.train()
 # Now we plot the results using `matplotlib`.
 # The solution predicted by the neural network is plotted on the left, the exact one is in the center and on the right the error between the exact and the predicted solutions is showed.
 
-# In[6]:
+# In[4]:
 
 
 @torch.no_grad()
@@ -145,7 +141,7 @@ def plot_solution(solver):
 
 # Here the solution:
 
-# In[7]:
+# In[5]:
 
 
 plt.figure(figsize=(12, 6))
@@ -170,7 +166,7 @@ plot_solution(solver=pinn)
 #
 # Finally, we perform the same training as before: the problem is `Poisson`, the network is composed by the same number of neurons and optimizer parameters are equal to previous test, the only change is the new extra feature.
 
-# In[8]:
+# In[ ]:
 
 
 class SinSin(torch.nn.Module):
@@ -226,7 +222,7 @@ trainer_feat.train()
 # The predicted and exact solutions and the error between them are represented below.
 # We can easily note that now our network, having almost the same condition as before, is able to reach additional order of magnitudes in accuracy.
 
-# In[9]:
+# In[7]:
 
 
 plt.figure(figsize=(12, 6))
@@ -247,7 +243,7 @@ plot_solution(solver=pinn_feat)
 # where $\alpha$ and $\beta$ are the abovementioned parameters.
 # Their implementation is quite trivial: by using the class `torch.nn.Parameter` we cam define all the learnable parameters we need, and they are managed by `autograd` module!
 
-# In[10]:
+# In[ ]:
 
 
 class SinSinAB(torch.nn.Module):
@@ -298,7 +294,7 @@ trainer_learn.train()
 
 # Umh, the final loss is not appreciabily better than previous model (with static extra features), despite the usage of learnable parameters. This is mainly due to the over-parametrization of the network: there are many parameter to optimize during the training, and the model in unable to understand automatically that only the parameters of the extra feature (and not the weights/bias of the FFN) should be tuned in order to fit our problem. A longer training can be helpful, but in this case the faster way to reach machine precision for solving the Poisson problem is removing all the hidden layers in the `FeedForward`, keeping only the $\alpha$ and $\beta$ parameters of the extra feature.
 
-# In[11]:
+# In[ ]:
 
 
 # make model + solver + trainer
@@ -333,7 +329,7 @@ trainer_learn.train()
 
 # We conclude here by showing the test error for the analysed methodologies: the standard PINN, PINN with extra features, and PINN with learnable extra features.
 
-# In[12]:
+# In[10]:
 
 
 # test error base pinn

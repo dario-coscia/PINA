@@ -28,11 +28,11 @@ import warnings
 
 from pina import Condition, LabelTensor, Trainer
 from pina.problem import SpatialProblem, TimeDependentProblem
-from pina.operator import laplacian, grad
 from pina.domain import CartesianDomain
 from pina.solver import PINN
 from pina.equation import Equation, FixedValue
 from pina.callback import MetricTracker
+from pina.equation import AcousticWave
 
 warnings.filterwarnings("ignore")
 
@@ -58,11 +58,7 @@ warnings.filterwarnings("ignore")
 # In[2]:
 
 
-def wave_equation(input_, output_):
-    u_t = grad(output_, input_, components=["u"], d=["t"])
-    u_tt = grad(u_t, input_, components=["dudt"], d=["t"])
-    nabla_u = laplacian(output_, input_, components=["u"], d=["x", "y"])
-    return nabla_u - u_tt
+wave_equation = AcousticWave(c=1.0)
 
 
 def initial_condition(input_, output_):
@@ -77,22 +73,16 @@ class Wave(TimeDependentProblem, SpatialProblem):
     spatial_domain = CartesianDomain({"x": [0, 1], "y": [0, 1]})
     temporal_domain = CartesianDomain({"t": [0, 1]})
     domains = {
-        "g1": CartesianDomain({"x": 1, "y": [0, 1], "t": [0, 1]}),
-        "g2": CartesianDomain({"x": 0, "y": [0, 1], "t": [0, 1]}),
-        "g3": CartesianDomain({"x": [0, 1], "y": 0, "t": [0, 1]}),
-        "g4": CartesianDomain({"x": [0, 1], "y": 1, "t": [0, 1]}),
-        "initial": CartesianDomain({"x": [0, 1], "y": [0, 1], "t": 0}),
-        "D": CartesianDomain({"x": [0, 1], "y": [0, 1], "t": [0, 1]}),
+        "D": spatial_domain.update(temporal_domain),
+        "initial": spatial_domain.update(CartesianDomain({"t": 0.0})),
+        "boundary": spatial_domain.partial().update(temporal_domain),
     }
     conditions = {
-        "g1": Condition(domain="g1", equation=FixedValue(0.0)),
-        "g2": Condition(domain="g2", equation=FixedValue(0.0)),
-        "g3": Condition(domain="g3", equation=FixedValue(0.0)),
-        "g4": Condition(domain="g4", equation=FixedValue(0.0)),
+        "boundary": Condition(domain="boundary", equation=FixedValue(0.0)),
         "initial": Condition(
             domain="initial", equation=Equation(initial_condition)
         ),
-        "D": Condition(domain="D", equation=Equation(wave_equation)),
+        "D": Condition(domain="D", equation=wave_equation),
     }
 
     def solution(self, pts):
@@ -150,7 +140,7 @@ class HardMLP(torch.nn.Module):
 # ## Train and Inference
 # In this tutorial, the neural network is trained for 1000 epochs with a learning rate of 0.001 (default in `PINN`).
 
-# In[4]:
+# In[ ]:
 
 
 # generate the data
@@ -288,7 +278,7 @@ class HardMLPtime(torch.nn.Module):
 
 # Now let's train with the same configuration as the previous test
 
-# In[9]:
+# In[ ]:
 
 
 # define model

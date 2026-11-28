@@ -97,7 +97,7 @@ problem = SupervisedProblem(
 #
 # We begin by solving the Darcy flow problem using a standard Feedforward Neural Network (FNN). Since we are approaching this task with supervised learning, we will use the `SupervisedSolver` provided by **PINA** to train the model.
 
-# In[7]:
+# In[ ]:
 
 
 # make model
@@ -151,7 +151,7 @@ print(f"Final error testing {err:.2f}%")
 #
 # We will now solve the Darcy flow problem using a Fourier Neural Operator (FNO). Since we are learning a mapping between functions—i.e., an operator—this approach is more suitable and often yields better performance, as we will see.
 
-# In[10]:
+# In[ ]:
 
 
 # make model

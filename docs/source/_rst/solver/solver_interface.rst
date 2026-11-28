@@ -1,8 +1,14 @@
-SolverInterface
-=================
-.. currentmodule:: pina.solver.solver
+.. docmeta::
+   :last_reviewed: 2026-06-24
 
-.. autoclass:: SolverInterface
-    :show-inheritance:
+
+Solver Interface
+=================================
+.. currentmodule:: pina.solver.solver_interface
+
+.. automodule:: pina._src.solver.solver_interface
+
+.. autoclass:: pina._src.solver.solver_interface.SolverInterface
     :members:
-    
+    :show-inheritance:
+    :noindex:

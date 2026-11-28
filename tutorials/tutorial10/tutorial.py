@@ -10,7 +10,7 @@
 #
 # Let's start by importing the necessary modules.
 
-# In[ ]:
+# In[1]:
 
 
 ## routine needed to run the notebook on Google Colab
@@ -78,7 +78,7 @@ warnings.filterwarnings("ignore")
 # **Note:**
 # The numerical integration is obtained using a pseudospectral method for spatial derivative discretization and implicit Runge-Kutta 5 for temporal dynamics.
 
-# In[3]:
+# In[2]:
 
 
 # load data
@@ -109,7 +109,7 @@ print(f" shape solution: {sol_train.shape}")
 #
 # We are now going to plot some trajectories!
 
-# In[4]:
+# In[3]:
 
 
 # helper function
@@ -202,7 +202,7 @@ plot_trajectory(
 #
 # **Note:** We will use the already built class `AveragingNeuralOperator`. As a constructive exercise, try to use the [KernelNeuralOperator](https://mathlab.github.io/PINA/_rst/model/kernel_neural_operator.html) class to build a kernel neural operator from scratch. You might employ the different layers that we have in PINA, such as [FeedForward](https://mathlab.github.io/PINA/_rst/model/feed_forward.html) and [AveragingNeuralOperator](https://mathlab.github.io/PINA/_rst/model/average_neural_operator.html) layers.
 
-# In[5]:
+# In[4]:
 
 
 class SIREN(torch.nn.Module):
@@ -231,7 +231,7 @@ model = AveragingNeuralOperator(
 #
 # We will now focus on solving the KS equation using the `SupervisedSolver` class and the `AveragingNeuralOperator` model. As done in the [FNO tutorial](https://github.com/mathLab/PINA/blob/master/tutorials/tutorial5/tutorial.ipynb), we now create the Neural Operator problem class with `SupervisedProblem`.
 
-# In[6]:
+# In[ ]:
 
 
 # initialize problem
@@ -259,7 +259,7 @@ trainer.train()
 
 # We can now visualize some plots for the solutions!
 
-# In[7]:
+# In[6]:
 
 
 sample_number = 2
@@ -274,7 +274,7 @@ plot_trajectory(
 # As we can see, we can obtain nice results considering the small training time and the difficulty of the problem!
 # Let's take a look at the training and testing error:
 
-# In[8]:
+# In[7]:
 
 
 from pina.loss import PowerLoss

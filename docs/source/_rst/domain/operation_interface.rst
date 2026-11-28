@@ -1,9 +1,13 @@
+.. docmeta::
+   :last_reviewed: 2026-06-24
+
+
 OperationInterface
 ======================
 .. currentmodule:: pina.domain.operation_interface
 
-.. automodule:: pina.domain.operation_interface
+.. automodule:: pina._src.domain.operation_interface
 
-.. autoclass:: OperationInterface
+.. autoclass:: pina._src.domain.operation_interface.OperationInterface
     :members:
     :show-inheritance:

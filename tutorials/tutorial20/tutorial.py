@@ -40,7 +40,6 @@ from pina.solver import SupervisedSolver
 from pina.adaptive_function import AdaptiveSIREN
 from pina.problem.zoo import SupervisedProblem
 
-
 # ## Building a Neural Implicit Field for a Sphere
 #
 # In this tutorial, we will construct a **Neural Implicit Field** to learn the **Signed Distance Function (SDF)** of a sphere. The problem is relatively simple: we aim to learn a function $d_\theta$, parameterized by a neural network, that captures the signed distance to the surface of a sphere.
@@ -138,7 +137,7 @@ problem = SupervisedProblem(coords, sdf)
 # ### Specify the Loss Function
 # By default, the loss function applies a forward pass of the `model` on the input and compares it to the target using the `loss` attribute of `SupervisedSolver`. The [`loss_data`](https://mathlab.github.io/PINA/_rst/solver/supervised.html#pina.solver.supervised.SupervisedSolver.loss_data) function computes the loss for supervised solvers, and it can be overridden by the user to match specific needs (e.g., performing pre-process operations on the input, post-process operations on the output, etc.).
 
-# In[5]:
+# In[ ]:
 
 
 # Create a model, in our case a simple FeedForward Network

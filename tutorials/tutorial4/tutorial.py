@@ -347,7 +347,7 @@ class ContinuousClassifier(torch.nn.Module):
 
 # We now aim to solve a classification problem. For this we will use the `SupervisedSolver` and the `SupervisedProblem`. The input of the supervised problems are the images, while the output the corresponding class. We will train with `CrossEntropyLoss`.
 
-# In[10]:
+# In[ ]:
 
 
 # setting the problem
@@ -542,7 +542,7 @@ class Autoencoder(torch.nn.Module):
 
 # Now, let's proceed with training the autoencoder by minimizing the mean squared error (MSE) loss and optimizing using the Adam optimizer. We'll use the `SupervisedSolver` for the training, and the problem will be defined as a simple problem inherited from `AbstractProblem`.
 
-# In[15]:
+# In[ ]:
 
 
 # define the problem

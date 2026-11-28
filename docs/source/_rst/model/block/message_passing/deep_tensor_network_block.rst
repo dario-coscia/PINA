@@ -1,8 +1,12 @@
+.. docmeta::
+   :last_reviewed: 2026-06-24
+
+
 Deep Tensor Network Block
 ==================================
 .. currentmodule:: pina.model.block.message_passing.deep_tensor_network_block
 
-.. autoclass:: DeepTensorNetworkBlock
+.. autoclass:: pina._src.model.block.message_passing.deep_tensor_network_block.DeepTensorNetworkBlock
     :members:
     :show-inheritance:
     :noindex:

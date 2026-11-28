@@ -38,7 +38,6 @@ from pina.model import KernelNeuralOperator
 from pina.model.block import FourierBlock1D
 from pina.problem.zoo import SupervisedProblem
 
-
 # ## Learning Differential Operators via Neural Operator
 #
 # In this tutorial, we explore how **Neural Operators** can be used to learn and approximate **differential operators**, which are fundamental in modeling physical and engineering systems governed by differential equations.
@@ -241,7 +240,7 @@ model = KernelNeuralOperator(
 #
 # > **👉 We have a dedicated [tutorial](http://mathlab.github.io/PINA/_rst/tutorials/tutorial18/tutorial.html) for an overview of Solvers in PINA — have a look if you're interested!**
 
-# In[24]:
+# In[ ]:
 
 
 # making the problem

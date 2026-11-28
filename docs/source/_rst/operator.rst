@@ -1,8 +1,11 @@
-Operators
-===========
+.. docmeta::
+   :last_reviewed: 2026-06-24
 
+
+Operators
+=========
 .. currentmodule:: pina.operator
 
-.. automodule:: pina.operator
-    :members:
-    :show-inheritance:
+.. automodule:: pina._src.core.operator
+   :members:
+   :show-inheritance:

@@ -13,7 +13,7 @@
 #
 # Let's start by importing the useful modules:
 
-# In[ ]:
+# In[1]:
 
 
 ## routine needed to run the notebook on Google Colab
@@ -40,7 +40,6 @@ from pina.problem.zoo import SupervisedProblem
 from pina.solver import SupervisedSolver
 from pina.optim import TorchOptimizer
 from pina.model import SINDy
-
 
 # ## Data generation
 # In this tutorial, we'll focus on the **identification** of a dynamical system starting only from a finite set of **snapshots**.
@@ -73,7 +72,7 @@ from pina.model import SINDy
 # **Disclaimer**: of course, here we use the equations defining the Lorenz system just to generate the data.
 # If we had access to the dynamical term $\boldsymbol{f}$, there would be no need to use SINDy.
 
-# In[ ]:
+# In[2]:
 
 
 sigma, rho, beta = 10.0, 28.0, 8 / 3
@@ -148,7 +147,7 @@ plot_n_conditions(X, n_ic_s)
 # Of course, usually we do not have access to the exact time derivatives of the system, meaning that $\dot{\boldsymbol{X}}$ needs to be **approximated**.
 # Here we do it using a simple Finite Difference (FD) scheme, but [more sophisticated ideas](https://arxiv.org/abs/2505.16058) could be considered.
 
-# In[ ]:
+# In[3]:
 
 
 dXdt = np.gradient(X, t, axis=1, edge_order=2)
@@ -160,7 +159,7 @@ dXdt_torch = torch.tensor(dXdt, dtype=torch.float32).reshape((-1, dim))
 
 # We create two `LabelTensor` objects to keep everything as readable as possible.
 
-# In[ ]:
+# In[4]:
 
 
 X_torch = LabelTensor(X_torch, ["x", "y", "z"])
@@ -172,7 +171,7 @@ dXdt_torch = LabelTensor(dXdt_torch, ["dxdt", "dydt", "dzdt"])
 # While the `SINDy` class in **PINA** expects a **list** of callables, here we define also dictionary, as its keys will be used to print the retrieved equations, enhancing the model interpretability and allowing it to be compared to the original Lorenz system.
 # Notice how readable the code is as a result of the use of the `LabelTensor` class!
 
-# In[ ]:
+# In[5]:
 
 
 function_dict = {
@@ -200,7 +199,7 @@ function_library = [
 # - **Input**: the state variables tensor $\boldsymbol{X}$ containing all the collected snapshots.
 # - **Output**: the corresponding time derivatives $\dot{\boldsymbol{X}}$.
 
-# In[ ]:
+# In[6]:
 
 
 _lambda = 1e-3
@@ -214,7 +213,7 @@ problem = SupervisedProblem(X_torch, dXdt_torch)
 # Recall that we should use $L^1$-regularization on the model's weights to ensure sparsity. For the ease of implementation, we adopt $L^2$ regularization, which is less common in SINDy literature but will suffice in our case.
 # Additionally, more refined strategies could be used, for instance pruning coefficients below a certain **threshold** at every fixed number of epochs, but here we avoid further complications.
 
-# In[ ]:
+# In[7]:
 
 
 solver = SupervisedSolver(
@@ -253,7 +252,7 @@ trainer.train()
 #
 # In the following cell, we also define a function to print the identified model.
 
-# In[ ]:
+# In[9]:
 
 
 def print_coefficients(model, function_names, tau, vars=None):
@@ -304,7 +303,7 @@ with torch.no_grad():  # prune coefficients
 #
 # Let's plot a few trajectories!
 
-# In[ ]:
+# In[10]:
 
 
 def SINDy_equations(x, t):  # we need a numpy array for odeint

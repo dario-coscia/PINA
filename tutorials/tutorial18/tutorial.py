@@ -133,7 +133,7 @@
 #
 # We will now start building a simple supervised solver in PINA. Let's first import useful modules!
 
-# In[ ]:
+# In[1]:
 
 
 ## routine needed to run the notebook on Google Colab
@@ -157,13 +157,12 @@ from pina.solver import SingleSolverInterface, SupervisedSolverInterface
 from pina.model import FeedForward
 from pina.problem.zoo import SupervisedProblem
 
-
 # Since we are using only one model for this task, we will inherit from two base classes:
 #
 # - `SingleSolverInterface`: This ensures we are working with a single model.
 # - `SupervisedSolverInterface`: This allows us to use supervised learning strategies for training the model.
 
-# In[50]:
+# In[2]:
 
 
 class MyFirstSolver(SupervisedSolverInterface, SingleSolverInterface):
@@ -194,7 +193,7 @@ class MyFirstSolver(SupervisedSolverInterface, SingleSolverInterface):
 #
 # We will learn a very simple problem, try to learn $y=\sin(x)$.
 
-# In[51]:
+# In[3]:
 
 
 # get the data
@@ -226,7 +225,7 @@ model = FeedForward(1, 1)
 #
 # Therefore our implementation becomes:
 
-# In[52]:
+# In[ ]:
 
 
 class MyFirstSolver(SupervisedSolverInterface, SingleSolverInterface):

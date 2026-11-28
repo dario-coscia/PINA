@@ -4,38 +4,93 @@ Copyright Contributors to the Pyro project.
 SPDX-License-Identifier: Apache-2.0
 -->
 
-<table>
-  <tr>
-    <td>
-      <a href="https://github.com/mathLab/PINA/raw/master/readme/pina_logo.png">
-        <img src="https://github.com/mathLab/PINA/raw/master/readme/pina_logo.png"
-             alt="PINA logo"
-             style="width: 220px; aspect-ratio: 1 / 1; object-fit: contain;">
-      </a>
-    </td>
-    <td>
-      <h2 style="margin-left: 20px; font-size: 1.8rem; line-height: 1.2;">
-        Solving Scientific Problems with Machine Learning, Intuitively
-      </h2>
-    </td>
-  </tr>
-</table>
+<div align="center">
+  <p>
+  <a href="https://landscape.pytorch.org/?group=pytorch-ecosystem">
+    <img src="https://img.shields.io/badge/PyTorch%20ecosystem-EE4C2C?style=for-the-badge&logo=pytorch&logoColor=white&labelColor=555">
+  </a>
+  <a href="https://pypi.org/project/pina-mathlab/">
+    <img src="https://img.shields.io/pypi/dm/pina-mathlab?label=downloads&logo=pypi&style=for-the-badge"
+         alt="PyPI downloads"/>
+  </a>
+  <img src="https://img.shields.io/python/required-version-toml?tomlFilePath=https%3A%2F%2Fraw.githubusercontent.com%2FPINA-org%2FPINA%2Frefs%2Fheads%2Fmaster%2Fpyproject.toml&style=for-the-badge&logo=python&logoColor=white"><br>
+  <img src="https://img.shields.io/github/v/release/pina-org/pina?sort=date&display_name=release&style=for-the-badge">
+  <img src="https://img.shields.io/github/check-runs/pina-org/pina/master?style=for-the-badge&logo=githubactions&logoColor=white&label=master">
+  <img src="https://img.shields.io/github/check-runs/pina-org/pina/dev?style=for-the-badge&logo=githubactions&logoColor=white&label=dev">
 
 
------------------------------------------
+  </p>
+  <a href="https://github.com/pina-org/PINA">
+    <img src="https://raw.githubusercontent.com/pina-org/PINA/refs/heads/master/readme/pina.svg"
+         alt="PINA"
+         width="60%"
+         style="max-width: 220px; height: auto;" />
+  </a>
 
-[![pages-build-deployment](https://github.com/mathLab/PINA/actions/workflows/pages/pages-build-deployment/badge.svg)](https://github.com/mathLab/PINA/actions/workflows/pages/pages-build-deployment)
-[![Version](https://img.shields.io/pypi/v/pina-mathlab?label=version&logo=pypi)](https://pypi.org/project/pina-mathlab/)
-[![Downloads](https://img.shields.io/pypi/dm/pina-mathlab?label=downloads&logo=pypi)](https://pypi.org/project/pina-mathlab/)
-[![JOSS](https://img.shields.io/badge/JOSS-10.21105/JOSS.05352-blue?logo=open-access)](https://joss.theoj.org/papers/10.21105/joss.05352)
-[![LICENSE](https://img.shields.io/github/license/mathLab/PINA)](https://github.com/mathLab/PINA/blob/main/LICENSE.rst)
+  <p style="margin-top: 10px; font-size: 1.1rem;">
+    <b>A Unified Framework for Scientific Machine Learning</b>
+  </p>
+  
+
+           
+  <p style="max-width: 800px; font-size: 1rem; line-height: 1.5;">
+    <b>PINA</b> is an open-source Python library designed to simplify and accelerate the development of
+    <b>Scientific Machine Learning</b> (SciML) solutions, including PINNs, Neural Operators,
+    data-driven modeling, and more.
+  </p>
+
+  <P>
+  <h4 style="margin-top: 15px; margin-bottom: 0;">  Built on top of </h4>
+
+  <a href="https://pytorch.org/"> 
+    <img src="https://img.shields.io/badge/PyTorch-EE4C2C?style=for-the-badge&logo=pytorch&logoColor=white">
+  </a>
+  <a href="https://lightning.ai/docs/pytorch/stable/">
+    <img src="https://img.shields.io/badge/lightning-792ee5?style=for-the-badge&logo=lightning&logoColor=white">
+  </a>
+  <a href="https://pytorch-geometric.readthedocs.io/">
+    <img src="https://img.shields.io/badge/pyg-1f87e6?style=for-the-badge&logo=pyg&logoColor=white">
+  </a>
+  </P>
+</div>
+<hr/>
 
 
-[Getting Started](https://github.com/mathLab/PINA/tree/master/tutorials#pina-tutorials) |
-[Documentation](https://mathlab.github.io/PINA/) |
-[Contributing](https://github.com/mathLab/PINA/blob/master/CONTRIBUTING.md)
+<h2>News & Announcements</h2>
 
-**PINA** is an open-source Python library designed to simplify and accelerate the development of Scientific Machine Learning (SciML) solutions. Built on top of [PyTorch](https://pytorch.org/), [PyTorch Lightning](https://lightning.ai/docs/pytorch/stable/), and [PyTorch Geometric](https://pytorch-geometric.readthedocs.io/en/latest/), PINA provides an intuitive framework for defining, experimenting with, and solving complex problems using Neural Networks, Physics-Informed Neural Networks (PINNs), Neural Operators, and more.
+<div style="border: 1px solid #ddd; border-radius: 10px; padding: 14px; margin: 12px 0;">
+  <ul style="margin: 0; padding-left: 18px; line-height: 1.55;">
+    <li>
+      <b>[v0.3.2]</b> – <b>Agentic PINA:</b> Added AI agents that guide users through the PINA pipeline, with dedicated skills for problem setup, model and solver selection, and training configuration.
+    </li>
+    <li>
+      <b>[v0.3]</b> – <b>New solvers:</b> autoregressive solver for sequential prediction tasks and multi-model solver support. Internals redesigned around a <b>mixin architecture</b> — lightweight, single-responsibility mixins (preprocessing, forward, postprocessing) that can be freely composed, with residual computation and loss aggregation clearly separated.
+    </li>
+    <li>
+      <b>[v0.3]</b> – <b>Conditions refactoring:</b> evaluation logic moved out of the solver and into the condition itself via a dedicated <code>evaluate</code> method, decoupling the training loop from problem-specific logic and enabling fully modular, solver-agnostic conditions.
+    </li>
+    <li>
+      <b>[v0.3]</b> – <b>Time-dependent conditions:</b> added dedicated time series and graph time series conditions to support time-dependent problems and autoregressive formulations across sequential and graph-structured data.
+    </li>
+    <li>
+      <b>[v0.3]</b> – <b>Code cleanup:</b> core internals migrated to the <code>_src</code> pattern; interfaces and base classes introduced across conditions, problems (<code>AbstractProblem</code> → <code>BaseProblem</code>), losses, and data module; equation zoo reorganized with Burgers added.
+    </li>
+    <li>
+      <b>[v0.3]</b> – <b>KAN support:</b> Kolmogorov–Arnold Networks with fully vectorized spline basis and analytical derivatives.
+    </li>
+  </ul>
+</div>
+
+<p style="margin-top: 6px;">
+  <i>Want the full history?</i>
+  See the <a href="https://github.com/pina-org/PINA/releases"><b>Releases</b></a> page.
+</p>
+
+<hr/>
+
+<h2>What's PINA</h2>
+
+PINA provides an intuitive framework for defining, experimenting with, and solving complex problems using Neural Networks, Physics-Informed Neural Networks (PINNs), Neural Operators, and more.
 
 - **Modular Architecture**: Designed with modularity in mind and relying on powerful yet composable abstractions, PINA allows users to easily plug, replace, or extend components, making experimentation and customization straightforward.
 
@@ -45,72 +100,161 @@ SPDX-License-Identifier: Apache-2.0
 
 
 
-## Installation
+<img src="https://github.com/pina-org/PINA/blob/master/readme/applications.gif"
+     alt="PINA pipeline"
+     style="max-width: 100%; height: auto; margin-top: 20px;" />
 
-### Installing a stable PINA release
 
-**Install using pip:**
-```sh
-pip install "pina-mathlab"
-```
 
-**Install from source:**
-```sh
-git clone https://github.com/mathLab/PINA
+<hr/>
+
+<details>
+<summary>
+  <h2>Installation</h2>
+  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+  <a href="https://pypi.org/project/pina-mathlab/">
+  <img align="center" height="20" src="https://img.shields.io/pypi/v/pina-mathlab?style=for-the-badge&logo=pypi&logoColor=white">
+  </a>
+</summary>
+
+<h3>Install a stable release</h3>
+
+<pre><code>pip install "pina-mathlab"</code></pre>
+
+<h3>Install from source</h3>
+
+<pre><code>git clone https://github.com/pina-org/PINA
 cd PINA
 git checkout master
 pip install .
+</code></pre>
+
+<summary>Install with extra dependencies</summary>
+
+<p>
+To install additional packages required for development, tests, docs, or tutorials:
+</p>
+
+<pre><code>pip install "pina-mathlab[extras]"</code></pre>
+
+<p>Available extras:</p>
+
+<ul>
+  <li><code>dev</code> for development purposes</li>
+  <li><code>test</code> for running tests locally</li>
+  <li><code>doc</code> for building documentation locally</li>
+  <li><code>tutorial</code> for running tutorials</li>
+</ul>
+
+<hr/>
+</details>
+
+
+<details>
+<summary>
+  <h2>Getting started with PINA</h2>
+  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+  <a href="https://pina-org.github.io/PINA/">
+    <img align="center" height="20" src="https://img.shields.io/badge/documentation-fa9900?style=for-the-badge&logo=readthedocs&labelColor=555"></a>
+  &nbsp;&nbsp;&nbsp;&nbsp;
+  <a href="API_scheme.md">
+    <img align="center" height="20" src="https://img.shields.io/badge/API%20Scheme-fa9900?style=for-the-badge">
+  </a>
+</summary>
+
+<p>
+Solving a differential problem in <b>PINA</b> follows a clean four-step pipeline:
+</p>
+
+<ol>
+  <li>
+    Define the problem and constraints using the
+    <a href="https://pina-org.github.io/PINA/_rst/_code.html#problems"><b>Problem API</b></a>.
+  </li>
+  <li>
+    Design your model using PyTorch, PyTorch Geometric, or import from the
+    <a href="https://pina-org.github.io/PINA/_rst/_code.html#models"><b>Model API</b></a>.
+  </li>
+  <li>
+    Select or build a Solver using the
+    <a href="https://pina-org.github.io/PINA/_rst/_code.html#solvers"><b>Solver API</b></a>.
+  </li>
+  <li>
+    Train with the
+    <a href="https://pina-org.github.io/PINA/_rst/trainer.html"><b>Trainer API</b></a>,
+    powered by PyTorch Lightning.
+  </li>
+</ol>
+
+```mermaid
+flowchart LR
+    STEP1["<h2>Problem and Data</h2> Define the mathematical problem<br>Identify constraints or import data"]
+    STEP2["<h2>Model Design</h2> Build a PyTorch module Choose or customize a model"]
+    STEP3["<h2>Solver Selection</h2> Use available solvers or define your own strategy"]
+    STEP4["<h2>Training</h2> Optimize the model with PyTorch Lightning"]
+
+    STEP1 e1@--> STEP2
+    STEP2 e2@--> STEP3
+    STEP3 e3@--> STEP4
+    e1@{ animate: true }
+    e2@{ animate: true }
+    e3@{ animate: true }
 ```
 
-**Install with extra packages:**
+<p>
+Want to dive deeper? Check out the official
+<a href="https://github.com/pina-org/PINA/tree/master/tutorials#pina-tutorials"><b>Tutorials</b></a>.
+</p>
 
-To install extra dependencies required to run tests or tutorials directories, please use the following command:
-```sh
-pip install "pina-mathlab[extras]" 
-```
-Available extras include:
-* `dev` for development purpuses, use this if you want to [Contribute](https://github.com/mathLab/PINA/blob/master/CONTRIBUTING.md#contributing-to-pina).
-* `test` for running test locally.
-* `doc` for building documentation locally.
-* `tutorial` for running [Tutorials](https://github.com/mathLab/PINA/tree/master/tutorials#pina-tutorials).
+<hr/>
+</details>
 
-## Quick Tour for New Users
-Solving a differential problem in **PINA** follows the *four steps pipeline*:
+<details>
+<summary>
+  <h2>PINA by Examples</h2>
+  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+  <a href="https://github.com/pina-org/PINA/blob/master/tutorials/README.md">
+  <img align="center" height="20" src="https://img.shields.io/badge/tutorial-fa9900?style=for-the-badge&logo=jupyter&logoColor=white&labelColor=555">
+  </a>
+</summary>
 
-1. Define the problem to be solved with its constraints using the [Problem API](https://mathlab.github.io/PINA/_rst/_code.html#problems).
+<details>
+<summary><h3>Data-Driven Modeling Example</h3></summary>
 
-2. Design your model using PyTorch, or for graph-based problems, leverage PyTorch Geometric to build Graph Neural Networks. You can also import models directly from the [Model API](https://mathlab.github.io/PINA/_rst/_code.html#models).
-
-3. Select or build a Solver for the Problem, e.g., supervised solvers, or physics-informed (e.g., PINN) solvers. [PINA Solvers](https://mathlab.github.io/PINA/_rst/_code.html#solvers) are modular and can be used as-is or customized.
-
-4. Train the model using the [Trainer API](https://mathlab.github.io/PINA/_rst/trainer.html) class, built on PyTorch Lightning, which supports efficient, scalable training with advanced features.
-
-Do you want to learn more about it? Look at our [Tutorials](https://github.com/mathLab/PINA/tree/master/tutorials#pina-tutorials).
-
-### Solve Data Driven Problems
-Data driven modelling aims to learn a function that given some input data gives an output (e.g. regression, classification, ...). In PINA you can easily do this by:
-```python
+```python  
 import torch
 from pina import Trainer
 from pina.model import FeedForward
-from pina.solver import SupervisedSolver
 from pina.problem.zoo import SupervisedProblem
+from pina.solver import SupervisedSingleModelSolver
 
 input_tensor  = torch.rand((10, 1))
 target_tensor = input_tensor.pow(3)
 
 # Step 1. Define problem
 problem = SupervisedProblem(input_tensor, target_tensor)
-# Step 2. Design model (you can use your favourite torch.nn.Module in here)
-model   = FeedForward(input_dimensions=1, output_dimensions=1, layers=[64, 64])
-# Step 3. Define Solver
-solver  = SupervisedSolver(problem, model, use_lt=False)
+
+# Step 2. Define model
+model = FeedForward(input_dimensions=1, output_dimensions=1, layers=[64, 64])
+
+# Step 3. Define solver
+solver = SupervisedSingleModelSolver(problem, model, use_lt=False)
+
 # Step 4. Train
-trainer = Trainer(solver, max_epochs=1000, accelerator='gpu')
+trainer = Trainer(solver, max_epochs=1000, accelerator="gpu")
 trainer.train()
 ```
-### Solve Physics Informed Problems
-Physics-informed modeling aims to learn functions that not only fit data, but also satisfy known physical laws, such as differential equations or boundary conditions. For example, the following differential problem:
+<hr/>
+
+</details>
+
+<details>
+  
+<summary><h3>Physics-Informed Example</h3></summary>
+
+<p>
+Consider the following differential problem:
+</p>
 
 $$
 \begin{cases}
@@ -118,24 +262,25 @@ $$
 u(x=0) &= 1
 \end{cases}
 $$
-
-in PINA, can be easily implemented by:
+<p>
+In PINA, this can be implemented as:
+</p>
 
 ```python
-from pina import Trainer, Condition
-from pina.problem import SpatialProblem
 from pina.operator import grad
-from pina.solver import PINN
 from pina.model import FeedForward
+from pina.equation import Equation
+from pina import Trainer, Condition
 from pina.domain import CartesianDomain
-from pina.equation import Equation, FixedValue
+from pina.problem import SpatialProblem
+from pina.equation.zoo import FixedValue
+from pina.solver import PhysicsInformedSingleModelSolver
 
 def ode_equation(input_, output_):
     u_x = grad(output_, input_, components=["u"], d=["x"])
     u = output_.extract(["u"])
     return u_x - u
 
-# build the problem
 class SimpleODE(SpatialProblem):
     output_variables = ["u"]
     spatial_domain = CartesianDomain({"x": [0, 1]})
@@ -151,52 +296,186 @@ class SimpleODE(SpatialProblem):
 # Step 1. Define problem
 problem = SimpleODE()
 problem.discretise_domain(n=100, mode="grid", domains=["D", "x0"])
-# Step 2. Design model (you can use your favourite torch.nn.Module in here)
-model   = FeedForward(input_dimensions=1, output_dimensions=1, layers=[64, 64])
-# Step 3. Define Solver
-solver  = PINN(problem, model)
+
+# Step 2. Define model
+model = FeedForward(input_dimensions=1, output_dimensions=1, layers=[64, 64])
+
+# Step 3. Define solver
+solver = PhysicsInformedSingleModelSolver(problem, model)
+
 # Step 4. Train
-trainer = Trainer(solver, max_epochs=1000, accelerator='gpu')
+trainer = Trainer(solver, max_epochs=1000, accelerator="gpu")
 trainer.train()
 ```
+<hr/>
+</details>
+</details>
 
-## Application Programming Interface
-Here's a quick look at PINA's main module. For a better experience and full details, check out the [documentation](https://mathlab.github.io/PINA/).
+<details>
+<summary>
+  <h2>AI-Assisted Development</h2>
+</summary>
 
-<a href="https://github.com/mathLab/PINA/readme/PINA_API.png">
-  <img src="./readme/PINA_API.png" />
+<p>
+This repository includes <b>AI agent skills</b> (guides for opencode, Claude Code, Cursor)
+that walk you through the full PINA workflow — from problem definition to trained solver —
+through natural conversation.
+</p>
+
+<p>Skills are located at <code>.opencode/skills/&lt;name&gt;/SKILL.md</code> and cover:</p>
+
+<ul>
+  <li><b>pina-workflow</b> — Orchestrates a complete session (entry point)</li>
+  <li><b>create-problem</b> — Setting up physics-driven or data-driven problems</li>
+  <li><b>define-domains</b> — Creating and discretising domains</li>
+  <li><b>define-equations</b> — Writing PDEs/ODEs and using the equation zoo</li>
+  <li><b>condition-setup</b> — Binding equations to domains</li>
+  <li><b>select-model</b>, <b>select-solver</b>, <b>select-trainer</b> — Architecture and training</li>
+</ul>
+
+<p>
+Just open the project in a compatible agent and start describing your problem —
+the agent will guide you step by step.
+</p>
+
+<p>
+Or type <code>/pina-agentic</code> (in opencode or Claude Code) to launch an
+interactive session that walks you through the full workflow end-to-end.
+</p>
+
+<hr/>
+</details>
+
+<details>
+<summary>
+  <h2>Contributing & Community</h2>
+  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+  <img align="center" height="20" src="https://img.shields.io/github/contributors/pina-org/pina?style=for-the-badge">
+</summary>
+<p>
+We would love to develop PINA together with the community.
+A great place to start is the list of
+<a href="https://github.com/pina-org/PINA/issues?q=is%3Aopen+is%3Aissue+label%3A%22good+first+issue%22">
+  <b>good-first-issue</b>
 </a>
+issues.
+</p>
 
-## Contributing and Community
+<p>
+If you would like to contribute, please read the
+<a href="CONTRIBUTING.md"><b>Contributing Guide</b></a>.
+</p>
 
-We would love to develop PINA together with our community! Best way to get started is to select any issue from the [`good-first-issue` label](https://github.com/mathLab/PINA/issues?q=is%3Aopen+is%3Aissue+label%3A%22good+first+issue%22). If you would like to contribute, please review our [Contributing Guide](CONTRIBUTING.md) for all relevant details.
+<p align="center">
+  <a href="https://github.com/pina-org/PINA/graphs/contributors">
+    <img src="https://contrib.rocks/image?repo=PINA-org/PINA"
+         alt="Contributors"
+         style="max-width: 100%; height: auto;" />
+  </a>
+</p>
 
-We warmly thank all the contributors that have supported PINA so far:
+<p align="center">
+  Made with <a href="https://contrib.rocks/">contrib.rocks</a>.
+</p>
 
-<a href="https://github.com/mathLab/PINA/graphs/contributors">
-  <img src="https://contrib.rocks/image?repo=mathLab/PINA"
-       alt="Contributors"
-       style="max-width: 100%; height: auto; display: block;">
-</a>
+<hr/>
+</details>
 
-Made with [contrib.rocks](https://contrib.rocks).
 
-## Citation
-If **PINA** has been significant in your research, and you would like to acknowledge the project in your academic publication, we suggest citing the following paper:
+<details>
+  <summary>
+    <h2>Fundings</h2>
+  </summary>
 
-```
-Coscia, D., Ivagnes, A., Demo, N., & Rozza, G. (2023). Physics-Informed Neural networks for Advanced modeling. Journal of Open Source Software, 8(87), 5352.
-```
+  <p>
+    A significant part of PINA has been developed either as a
+    by-product of funded research projects or through contributions
+    from researchers holding university-funded positions.
+    We gratefully acknowledge this support, particularly from:
+  </p>
 
-Or in BibTex format
-```
-@article{coscia2023physics,
-        title={Physics-Informed Neural networks for Advanced modeling},
-        author={Coscia, Dario and Ivagnes, Anna and Demo, Nicola and Rozza, Gianluigi},
-        journal={Journal of Open Source Software},
-        volume={8},
-        number={87},
-        pages={5352},
-        year={2023}
-        }
-```
+  <ul>
+    <li>
+      <a href="https://people.sissa.it/~grozza/aroma-cfd/">
+        H2020 ERC CoG 2015 AROMA-CFD project (Grant No. 681447)
+      </a>,
+      led by Principal Investigator
+      <a href="https://mathlab.sissa.it/people/gianluigi-rozza">
+        Prof. Gianluigi Rozza
+      </a>
+      at
+      <a href="https://mathlab.sissa.it/">
+        SISSA MathLab
+      </a>.
+    </li>
+    <li>
+      <a href="https://www.agenziacoesione.gov.it/dossier_tematici/nextgenerationeu-e-pnrr/">
+        Next Generation EU
+      </a>,
+      supporting Italy's environmental and digital transitions.
+    </li>
+  </ul>
+
+  <div style="display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 30px;
+            margin: 20px 0;">
+
+  <img src="docs/source/index_files/fundings.png"
+       alt="ERC Logo"
+       style="height: 80px; width: auto;">
+
+  </div>
+
+  <p>
+    We also acknowledge the contribution of <a href="https://mstrazzu.github.io/">Maria Strazzullo</a> to the early development of the package.
+    Special thanks go to all the students and researchers from different universities who have contributed to its development.
+    Finally, we warmly thank all the <a href="https://contrib.rocks/image?repo=PINA-org/PINA"> contributors </a>
+    who are the true heart of PINA!
+  </p>
+
+  <div style="display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 30px;
+            margin: 20px 0;">
+
+  <img src="docs/source/index_files/university_dev_pina.png"
+       alt="Contributing Universities"
+       style="height: 80px; width: auto;">
+
+  </div>
+
+  <hr>
+</details>
+
+
+<details>
+<summary>
+  <h2>Citation</h2>
+  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+  <a href="https://doi.org/10.21105/joss.05352">
+    <img align="center" height="20" src="https://img.shields.io/badge/JOSS-10.21105/JOSS.05352-blue?logo=open-access&style=for-the-badge&logoColor=white">
+  </a>
+</summary>
+<p>
+If <b>PINA</b> has been significant in your research and you would like to acknowledge it, please cite:
+</p>
+
+<pre><code>Coscia, D., Ivagnes, A., Demo, N., & Rozza, G. (2023).
+Physics-Informed Neural networks for Advanced modeling.
+Journal of Open Source Software, 8(87), 5352.</code></pre>
+
+<p>Or in BibTeX format:</p>
+
+<pre><code>@article{coscia2023physics,
+  title={Physics-Informed Neural networks for Advanced modeling},
+  author={Coscia, Dario and Ivagnes, Anna and Demo, Nicola and Rozza, Gianluigi},
+  journal={Journal of Open Source Software},
+  volume={8},
+  number={87},
+  pages={5352},
+  year={2023}
+}</code></pre>
+</details>

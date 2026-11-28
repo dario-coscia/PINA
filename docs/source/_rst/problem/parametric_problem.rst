@@ -1,9 +1,13 @@
+.. docmeta::
+   :last_reviewed: 2026-06-24
+
+
 ParametricProblem
 ====================
 .. currentmodule:: pina.problem.parametric_problem
 
-.. automodule:: pina.problem.parametric_problem
+.. automodule:: pina._src.problem.parametric_problem
 
-.. autoclass:: ParametricProblem
+.. autoclass:: pina._src.problem.parametric_problem.ParametricProblem
     :members:
     :show-inheritance:

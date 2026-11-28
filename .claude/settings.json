@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "permissions": {
+    "defaultMode": "default",
+    "allow": [
+      "Edit"
+    ],
+    "ask": [
+      "Edit(/pina/**)",
+      "Edit(/tests/**)",
+      "Edit(/docs/**)",
+      "Bash"
+    ]
+  }
+}

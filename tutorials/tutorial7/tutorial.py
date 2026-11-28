@@ -31,7 +31,7 @@
 # Let's begin with the necessary imports:
 #
 
-# In[ ]:
+# In[1]:
 
 
 ## routine needed to run the notebook on Google Colab
@@ -82,7 +82,7 @@ seed_everything(883)
 #
 # This data will be used to guide the inverse problem and supervise the network’s prediction of the unknown parameters.
 
-# In[11]:
+# In[2]:
 
 
 data_output = torch.load(
@@ -98,7 +98,7 @@ data_input = torch.load("data/pts_0.5_0.5", weights_only=False)
 #
 # This serves as the ground truth or expected output that our neural network should learn to approximate through training.
 
-# In[12]:
+# In[3]:
 
 
 points = data_input.extract(["x", "y"]).detach().numpy()
@@ -117,7 +117,7 @@ plt.show()
 #
 # Note that the Laplace equation also takes these unknown parameters as inputs. These parameters will be treated as variables that the neural network will optimize during the training process, enabling it to learn the optimal values for $(\mu_1, \mu_2)$.
 
-# In[13]:
+# In[4]:
 
 
 def laplace_equation(input_, output_, params_):
@@ -147,18 +147,12 @@ class Poisson(SpatialProblem, InverseProblem):
     unknown_parameter_domain = CartesianDomain({"mu1": [-1, 1], "mu2": [-1, 1]})
 
     domains = {
-        "g1": CartesianDomain({"x": [x_min, x_max], "y": y_max}),
-        "g2": CartesianDomain({"x": [x_min, x_max], "y": y_min}),
-        "g3": CartesianDomain({"x": x_max, "y": [y_min, y_max]}),
-        "g4": CartesianDomain({"x": x_min, "y": [y_min, y_max]}),
-        "D": CartesianDomain({"x": [x_min, x_max], "y": [y_min, y_max]}),
+        "boundary": spatial_domain.partial(),
+        "D": spatial_domain,
     }
 
     conditions = {
-        "g1": Condition(domain="g1", equation=FixedValue(0.0)),
-        "g2": Condition(domain="g2", equation=FixedValue(0.0)),
-        "g3": Condition(domain="g3", equation=FixedValue(0.0)),
-        "g4": Condition(domain="g4", equation=FixedValue(0.0)),
+        "boundary": Condition(domain="boundary", equation=FixedValue(0.0)),
         "D": Condition(domain="D", equation=Equation(laplace_equation)),
         "data": Condition(input=data_input, target=data_output),
     }
@@ -169,7 +163,7 @@ problem = Poisson()
 
 # Next, we define the neural network model that will be used for solving the inverse problem. In this case, we use a simple FeedForeard model, but you could build one that imposes *hard constraints* on the boundary conditions, similar to the approach used in the [Wave tutorial](https://mathlab.github.io/PINA/tutorial3/tutorial.html) to have better performances!
 
-# In[14]:
+# In[5]:
 
 
 model = FeedForward(
@@ -182,15 +176,11 @@ model = FeedForward(
 
 # After that, we discretize the spatial domain.
 
-# In[15]:
+# In[6]:
 
 
 problem.discretise_domain(20, "grid", domains=["D"])
-problem.discretise_domain(
-    1000,
-    "random",
-    domains=["g1", "g2", "g3", "g4"],
-)
+problem.discretise_domain(1000, "random", domains="boundary")
 
 
 # Here, we define a simple callback for the trainer. This callback is used to save the parameters predicted by the neural network during training.
@@ -199,7 +189,7 @@ problem.discretise_domain(
 # The goal of this setup is to read the saved parameters after training and visualize their trend across the epochs. This allows us to monitor how the predicted parameters evolve throughout the training process.
 #
 
-# In[16]:
+# In[7]:
 
 
 # temporary directory for saving logs of training
@@ -221,7 +211,7 @@ class SaveParameters(Callback):
 
 # Then, we define the `PINN` object and train the solver using the `Trainer`
 
-# In[17]:
+# In[ ]:
 
 
 max_epochs = 1500
@@ -245,7 +235,7 @@ trainer.train()
 
 # One can now see how the parameters vary during the training by reading the saved solution and plotting them. The plot shows that the parameters stabilize to their true value before reaching the epoch $1000$!
 
-# In[28]:
+# In[9]:
 
 
 epochs_saved = range(99, max_epochs, 100)

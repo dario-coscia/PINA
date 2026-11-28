@@ -121,7 +121,7 @@ class GNN(torch.nn.Module):
 #
 # Now that the problem is created and the model is built, we can train the model using the [`SupervisedSolver`](https://mathlab.github.io/PINA/_rst/solver/supervised.html), which is the solver for standard supervised learning task. We will optimize the Maximum Absolute Error and test on the same metric. In the [`Trainer`](https://mathlab.github.io/PINA/_rst/trainer.html) class we specify the optimization hyperparameters.
 
-# In[5]:
+# In[ ]:
 
 
 # define the solver
